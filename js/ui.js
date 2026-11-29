@@ -60,6 +60,8 @@ function toggleReceiptView() {
 function toggleInst() {
   const b = document.getElementById('instBody'), a = document.getElementById('instArrow');
   const o = b.classList.toggle('open'); a.classList.toggle('open', o);
+  const v = document.getElementById('howToVideo');
+  if (!o && v) v.pause();
 }
 
 // ── READ-ONLY cell ──

@@ -1,5 +1,5 @@
 // ── sw.js — Service Worker for ATM/BNA Auto Reconciliation PWA ──
-const CACHE_NAME = 'bna-recon-v1';
+const CACHE_NAME = 'bna-recon-v2';
 
 // App shell — files to cache on install for offline use
 const APP_SHELL = [
@@ -45,6 +45,9 @@ self.addEventListener('activate', event => {
 // ── Fetch: network-first for API calls, cache-first for static assets ──
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
+
+  // Let the browser stream videos directly (range requests can't be cached)
+  if (url.pathname.startsWith('/media/')) return;
 
   // Always network-first for API calls (scan, upload, Firebase, EmailJS, Mistral)
   const isApi = url.pathname.startsWith('/api/') ||

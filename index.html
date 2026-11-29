@@ -65,6 +65,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
 .inst-section{margin-top:14px}
 .inst-section h4{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 .inst-section p{font-size:13px;color:var(--muted);line-height:1.7}
+.inst-video{margin-top:14px}
+.inst-video video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--border);background:#000}
 
 /* Card */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
@@ -395,6 +397,13 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:1
       <span class="inst-arrow" id="instArrow">▼</span>
     </button>
     <div class="inst-body" id="instBody">
+      <div class="inst-section inst-video">
+        <h4>Video Guide</h4>
+        <video id="howToVideo" controls playsinline preload="none" poster="/media/how-to-use-poster.jpg">
+          <source src="/media/how-to-use.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+      </div>
       <div class="inst-section">
         <h4>Step 1 — Upload</h4>
         <p>Take a clear photo of the Host Total Receipt from the ATM or BNA machine and upload it. The app automatically detects the machine type.</p>
